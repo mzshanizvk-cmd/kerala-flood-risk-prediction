@@ -189,7 +189,7 @@ except Exception as exc:
 # BUILD MAP
 # ---------------------------------------------------------
 # CURRENT LOCATION
-location = streamlit_geolocation()
+location = streamlit_geolocation(key="current_location")
 
 user_lat = None
 user_lon = None
