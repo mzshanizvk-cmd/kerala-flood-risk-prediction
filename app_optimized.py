@@ -204,7 +204,14 @@ map_view = folium.Map(
     prefer_canvas=True,
     control_scale=True,
 )
-
+# SHOW CURRENT LOCATION ON MAP
+if user_lat is not None and user_lon is not None:
+    folium.Marker(
+        location=[user_lat, user_lon],
+        tooltip="Your Current Location",
+        popup="You are here",
+        icon=folium.Icon(color="blue", icon="user")
+    ).add_to(map_view)
 # Susceptibility image overlay
 susceptibility_file = os.path.join(
     DATA, "Kerala_Susceptibility_Overlay.png"
