@@ -8,6 +8,7 @@ import requests
 import streamlit as st
 from folium.plugins import FastMarkerCluster
 from streamlit_folium import st_folium
+from streamlit_geolocation import streamlit_geolocation
 
 # ---------------------------------------------------------
 # PAGE AND PATHS
