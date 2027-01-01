@@ -20,6 +20,23 @@ st.set_page_config(
 )
 
 st.title("Kerala Flood Risk Prediction & Evacuation Planning")
+# CURRENT USER LOCATION
+st.subheader("📍 Your Current Location")
+
+location = streamlit_geolocation()
+
+if isinstance(location, dict) and location.get("latitude") is not None:
+    user_lat = float(location["latitude"])
+    user_lon = float(location["longitude"])
+
+    st.success("Current location detected!")
+    st.write(f"Latitude: {user_lat:.6f}")
+    st.write(f"Longitude: {user_lon:.6f}")
+
+    st.session_state["user_lat"] = user_lat
+    st.session_state["user_lon"] = user_lon
+else:
+    st.info("Click the location button and allow browser location access.")
 st.caption("Integrated GIS dashboard | Kerala, India")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
