@@ -25,6 +25,9 @@ st.subheader("📍 Your Current Location")
 
 location = streamlit_geolocation()
 
+user_lat = st.session_state.get("user_lat")
+user_lon = st.session_state.get("user_lon")
+
 if isinstance(location, dict) and location.get("latitude") is not None:
     user_lat = float(location["latitude"])
     user_lon = float(location["longitude"])
@@ -188,15 +191,7 @@ except Exception as exc:
 # ---------------------------------------------------------
 # BUILD MAP
 # ---------------------------------------------------------
-# CURRENT LOCATION
-location = streamlit_geolocation()
 
-user_lat = None
-user_lon = None
-
-if isinstance(location, dict) and location.get("latitude") is not None:
-    user_lat = float(location["latitude"])
-    user_lon = float(location["longitude"])
 map_view = folium.Map(
     location=[10.5, 76.2],
     zoom_start=7,
