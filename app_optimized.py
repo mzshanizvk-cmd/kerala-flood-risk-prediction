@@ -22,7 +22,7 @@ st.title("Kerala Flood Risk Prediction & Evacuation Planning")
 st.caption("Integrated GIS dashboard | Kerala, India")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.abspath(os.path.join(BASE_DIR, "..", "data"))
+DATA = BASE_DIR
 
 DISTRICTS = {
     "Thiruvananthapuram": (8.5241, 76.9366),
